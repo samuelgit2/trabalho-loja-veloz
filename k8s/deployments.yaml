@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pedidos-deployment
+spec:
+  replicas: 3 # Começa com 3 réplicas para alta disponibilidade
+  selector:
+    matchLabels:
+      app: pedidos
+  template:
+    metadata:
+      labels:
+        app: pedidos
+    spec:
+      containers:
+      - name: pedidos
+        image: loja-veloz/pedidos-service:latest
+        resources:
+          limits:
+            cpu: "500m"      # Máximo de meio núcleo de CPU
+            memory: "512Mi"  # Máximo de 512MB de RAM
+          requests:
+            cpu: "250m"      # Garante o mínimo de 0.25 núcleo para subir
+            memory: "256Mi"  # Garante o mínimo de 256MB de RAM
+        
+        # POLÍTICA DE SAÚDE (Self-healing)
+        livenessProbe: # Se falhar, o Kubernetes reinicia o contêiner travado
+          httpGet:
+            path: /healthz
+            port: 8081
+          initialDelaySeconds: 15
+          periodSeconds: 20
+        readinessProbe: # Só envia tráfego se o app estiver totalmente pronto
+          httpGet:
+            path: /healthz
+            port: 8081
+          initialDelaySeconds: 5
+          periodSeconds: 10
+
+        # Puxando as credenciais de forma segura
+        env:
+          - name: DB_HOST
+            value: "postgres-service"
+          - name: DB_USER
+            value: "admin"
+          - name: DB_NAME
+            value: "loja_veloz_db"
+          - name: DB_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: loja-veloz-secrets
+                key: DB_PASSWORD
+          - name: RABBITMQ_URL
+            valueFrom:
+              secretKeyRef:
+                name: loja-veloz-secrets
+                key: RABBITMQ_URL
+---
+# CONFIGURAÇÃO DE ESCALABILIDADE AUTOMÁTICA (HPA)
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: pedidos-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: pedidos-deployment
+  minReplicas: 3
+  maxReplicas: 10 # Em picos de acesso na promoção, expande sozinho até 10 pods
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70 # Se o uso médio de CPU passar de 70%, ele escala

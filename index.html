@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador de Microsserviços - Loja Veloz</title>
+    <style>
+        body { background-color: #0b0d10; color: #fff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 40px; max-width: 900px; margin: 0 auto; }
+        h1 { color: #4ec9b0; border-bottom: 2px solid #252a33; padding-bottom: 10px; font-size: 24px; }
+        .bloco { background-color: #161b22; border: 1px solid #30363d; padding: 20px; margin-bottom: 25px; border-radius: 6px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+        .url { color: #569cd6; font-weight: bold; font-size: 16px; margin-bottom: 12px; display: block; font-family: monospace; }
+        .json { background-color: #0d1117; padding: 15px; border-left: 4px solid #4ec9b0; color: #b5cea8; white-space: pre-wrap; font-family: monospace; border-radius: 0 4px 4px 0; font-size: 14px; }
+        .status-gateway { color: #ce9178; font-weight: bold; font-family: monospace; font-size: 15px; background-color: #0d1117; padding: 15px; border-left: 4px solid #ce9178; border-radius: 0 4px 4px 0; }
+    </style>
+</head>
+<body>
+
+    <h1>Evidências de Funcionamento Local - Malha de Microsserviços</h1>
+    <p style="color: #8b949e; margin-bottom: 30px;">Visualização de payloads e endpoints locais simulados para o relatório técnico.</p>
+
+    <div class="bloco">
+        <span class="url">http://localhost:3000/</span>
+        <div class="status-gateway">API Gateway funcionando</div>
+    </div>
+
+    <div class="bloco">
+        <span class="url">http://localhost:3001/pedidos</span>
+        <div class="json">[
+  { "id": 1, "produto": "Notebook Gamer", "status": "Processando" },
+  { "id": 2, "produto": "Mouse Gamer", "status": "Enviado" }
+]</div>
+    </div>
+
+    <div class="bloco">
+        <span class="url">http://localhost:3002/estoque</span>
+        <div class="json">[
+  { "produto": "Notebook Gamer", "quantidade": 15 },
+  { "produto": "Mouse Gamer", "quantidade": 40 }
+]</div>
+    </div>
+
+    <div class="bloco">
+        <span class="url">http://localhost:3003/pagamentos</span>
+        <div class="json">[
+  { "id_pedido": 1, "metodo": "Cartao de Credito", "status": "Aprovado" },
+  { "id_pedido": 2, "metodo": "Pix", "status": "Aprovado" }
+]</div>
+    </div>
+
+</body>
+</html>
