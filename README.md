@@ -4,6 +4,9 @@ Markdown
 Este repositório contém a especificação arquitetural e a implementação da malha de microsserviços para a plataforma de e-commerce **Loja Veloz**. O projeto foi desenhado focando em alta disponibilidade, resiliência, escalabilidade elástica e automação de infraestrutura (*Cloud-Native*).
 
 ---
+## Video Pitch
+Link: https://www.youtube.com/watch?v=z2RKnmqxw0w
+---
 ## 🎯 Objetivo
 
 O objetivo do projeto é propor uma solução escalável, modular e preparada para ambientes cloud-native utilizando:
